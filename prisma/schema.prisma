@@ -1,0 +1,33 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Upload {
+  id          Int      @id @default(autoincrement())
+  email       String
+  threshold   Int      // days
+  createdAt   DateTime @default(now())
+  active      Boolean  @default(true)
+  items       Item[]
+
+  @@index([active, createdAt])
+}
+
+model Item {
+  id             Int       @id @default(autoincrement())
+  uploadId       Int
+  productName    String
+  currentStock   Int
+  avgDailySales  Float
+  lastAlertSent  DateTime?
+
+  upload Upload @relation(fields: [uploadId], references: [id], onDelete: Cascade)
+
+  @@index([uploadId])
+}
