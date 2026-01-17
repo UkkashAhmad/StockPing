@@ -12,7 +12,7 @@ Upload your stock list → get email alerts before items run out.
 2. **Set up environment variables:**
    Create a `.env.local` file in the root directory:
    ```env
-   DATABASE_URL="mysql://user:password@localhost:3306/stockping"
+   DATABASE_URL="mongodb://localhost:27017/stockping"
    CRON_SECRET="your-secret-key"
    
    # SMTP Configuration (for email alerts)
@@ -43,8 +43,8 @@ Upload your stock list → get email alerts before items run out.
 
 3. **Set up the database:**
    ```bash
-   npx prisma migrate dev --name init
    npx prisma generate
+   npx prisma db push
    ```
 
 4. **Run the development server:**

@@ -4,30 +4,30 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
 model Upload {
-  id          Int      @id @default(autoincrement())
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
   email       String
   threshold   Int      // days
-  createdAt   DateTime @default(now())
+  createdAt   DateTime @default(now()) @db.Date
   active      Boolean  @default(true)
   items       Item[]
 
-  @@index([active, createdAt])
+  @@map("uploads")
 }
 
 model Item {
-  id             Int       @id @default(autoincrement())
-  uploadId       Int
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  uploadId       String   @db.ObjectId
   productName    String
   currentStock   Int
   avgDailySales  Float
-  lastAlertSent  DateTime?
+  lastAlertSent  DateTime? @db.Date
 
   upload Upload @relation(fields: [uploadId], references: [id], onDelete: Cascade)
 
-  @@index([uploadId])
+  @@map("items")
 }
